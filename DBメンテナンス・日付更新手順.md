@@ -48,87 +48,56 @@ mysql -u tg_wisp_works_stg -p \
 更新前のデータ状態を確認します。以下のクエリを一括、または個別に実行してください。
 
 ```bash
-select 'FAILED_SEND_EVENT', COUNT(*) from FAILED_SEND_EVENT
-union all
-select 'M_CIS_GASMT_SCCH_BASH', COUNT(*) from M_CIS_GASMT_SCCH_BASH
-union all
-select 'M_EIGYOBI', COUNT(*) from M_EIGYOBI
-union all
-select 'M_TIH_GO', COUNT(*) from M_TIH_GO
-union all
-select 'M_TIH_SGY_KNU_HRTS', COUNT(*) from M_TIH_SGY_KNU_HRTS
-union all
-select 'T_ANKN', COUNT(*) from T_ANKN
-union all
-select 'T_ANKN_TIH', COUNT(*) from T_ANKN_TIH
-union all
-select 'T_BLDNI_KSU_WORK', COUNT(*) from T_BLDNI_KSU_WORK
-union all
-select 'T_KJNDD_KNR', COUNT(*) from T_KJNDD_KNR
-union all
-select 'T_OUHU_RRK', COUNT(*) from T_OUHU_RRK
-union all
-select 'T_SGY_KASHBTS_HIT_SIGY', COUNT(*) from T_SGY_KASHBTS_HIT_SIGY
-union all
-select 'T_SGY_SHJ', COUNT(*) from T_SGY_SHJ
-union all
-select 'T_SHOY_KK_CHS_TISH', COUNT(*) from T_SHOY_KK_CHS_TISH
-union all
-select 'T_TIH_ACCEPTANCE_INDEX', COUNT(*) from T_TIH_ACCEPTANCE_INDEX
-union all
-select 'T_TIH_ANKN_DEL_JYHO', COUNT(*) from T_TIH_ANKN_DEL_JYHO
-union all
-select 'T_TIH_ANKN_JYHO', COUNT(*) from T_TIH_ANKN_JYHO
-union all
-select 'T_TIH_ANKN_JYHO_WORK', COUNT(*) from T_TIH_ANKN_JYHO_WORK
-union all
-select 'T_TIH_ANKN_UPD_JYHO', COUNT(*) from T_TIH_ANKN_UPD_JYHO
-union all
-select 'T_TIH_BATCH_EXECUTE_DATE', COUNT(*) from T_TIH_BATCH_EXECUTE_DATE
-union all
-select 'T_TIH_BATCH_MNG', COUNT(*) from T_TIH_BATCH_MNG
-union all
-select 'T_TIH_BNTN_ANKN_TIH', COUNT(*) from T_TIH_BNTN_ANKN_TIH
-union all
-select 'T_TIH_BNTN_BTS_JNKI_KKKU_MODIFY', COUNT(*) from T_TIH_BNTN_BTS_JNKI_KKKU_MODIFY
-union all
-select 'T_TIH_BNTN_FLDR', COUNT(*) from T_TIH_BNTN_FLDR
-union all
-select 'T_TIH_BNTN_FLDRNI_GOBTS_SHKEI_JH', COUNT(*) from T_TIH_BNTN_FLDRNI_GOBTS_SHKEI_JH
-union all
-select 'T_TIH_BNTN_FLDRNI_SGY_YTI', COUNT(*) from T_TIH_BNTN_FLDRNI_SGY_YTI
-union all
-select 'T_TIH_BNTN_FLDR_BTS_JNKI_KKKU', COUNT(*) from T_TIH_BNTN_FLDR_BTS_JNKI_KKKU
-union all
-select 'T_TIH_BNTN_FLDR_STF_RNKN', COUNT(*) from T_TIH_BNTN_FLDR_STF_RNKN
-union all
-select 'T_TIH_BNTN_GTSJ', COUNT(*) from T_TIH_BNTN_GTSJ
-union all
-select 'T_TIH_BNTN_HMN_YTI_JH', COUNT(*) from T_TIH_BNTN_HMN_YTI_JH
-union all
-select 'T_TIH_BNTN_JNKI_KKKU_WORK', COUNT(*) from T_TIH_BNTN_JNKI_KKKU_WORK
-union all
-select 'T_TIH_BNTN_KKTI_JH', COUNT(*) from T_TIH_BNTN_KKTI_JH
-union all
-select 'T_TIH_BNTN_KNM_YTI', COUNT(*) from T_TIH_BNTN_KNM_YTI
-union all
-select 'T_TIH_BNTN_MANPOWER_MODIFY', COUNT(*) from T_TIH_BNTN_MANPOWER_MODIFY
-union all
-select 'T_TIH_BNTN_SGY_YTI', COUNT(*) from T_TIH_BNTN_SGY_YTI
-union all
-select 'T_TIH_KJHK_RECEPTION_INFO', COUNT(*) from T_TIH_KJHK_RECEPTION_INFO
-union all
-select 'T_TIH_KK_JYHO', COUNT(*) from T_TIH_KK_JYHO
-union all
-select 'T_TIH_KK_JYHO_WORK', COUNT(*) from T_TIH_KK_JYHO_WORK
-union all
-select 'T_TIH_RIYO_OUEN', COUNT(*) from T_TIH_RIYO_OUEN
-union all
-select 'T_TIH_SGY_KKKA', COUNT(*) from T_TIH_SGY_KKKA
-union all
-select 'T_TIH_SHOY_KK_KNR_JH', COUNT(*) from T_TIH_SHOY_KK_KNR_JH
-union all
-select 'T_TNKN_KKKU', COUNT(*) from T_TNKN_KKKU;
+/* 1. T_ANKN_TIH の確認 */
+select distinct JNKI_TISH_YM, HMN_YTI_YMD, FLDR_YM from T_ANKN_TIH;
+
+/* 2. T_BLDNI_KSU_WORK の確認 */
+select distinct JNKI_TISH_YM from T_BLDNI_KSU_WORK;
+
+/* 3. T_TIH_BNTN_ANKN_TIH の確認 */
+select distinct JNKI_TISH_YM, FLDR_YM, HMN_YTI_YMD, BNTN_JH_UPD_YMD from T_TIH_BNTN_ANKN_TIH;
+
+/* 4. T_TIH_BNTN_BTS_JNKI_KKKU_MODIFY の確認 */
+select distinct FLDR_YM, JNKI_KKKU_YMD from T_TIH_BNTN_BTS_JNKI_KKKU_MODIFY;
+
+/* 5. T_TIH_BNTN_FLDR の確認 */
+select distinct FLDR_YM from T_TIH_BNTN_FLDR;
+
+/* 6. T_TIH_BNTN_FLDRNI_GOBTS_SHKEI_JH の確認 */
+select distinct FLDR_YM from T_TIH_BNTN_FLDRNI_GOBTS_SHKEI_JH;
+
+/* 7. T_TIH_BNTN_FLDRNI_SGY_YTI の確認 */
+select distinct FLDR_YM, JNKI_KKKU_YM from T_TIH_BNTN_FLDRNI_SGY_YTI;
+
+/* 8. T_TIH_BNTN_FLDR_BTS_JNKI_KKKU の確認 */
+select distinct FLDR_YM, JNKI_KKKU_YMD from T_TIH_BNTN_FLDR_BTS_JNKI_KKKU;
+
+/* 9. T_TIH_BNTN_FLDR_STF_RNKN の確認 */
+select distinct FLDR_YM from T_TIH_BNTN_FLDR_STF_RNKN;
+
+/* 10. T_TIH_BNTN_GTSJ の確認 */
+select distinct USR_FLDR_YM, SYS_FLDR_YM, JNKI_TISH_YM, JNKI_KKKU_YMD from T_TIH_BNTN_GTSJ;
+
+/* 11. T_TIH_BNTN_HMN_YTI_JH の確認 */
+select distinct FLDR_YM, HMN_YTI_YMD from T_TIH_BNTN_HMN_YTI_JH;
+
+/* 12. T_TIH_BNTN_JNKI_KKKU_WORK の確認 */
+select distinct JNKI_KKKU_YMD from T_TIH_BNTN_JNKI_KKKU_WORK;
+
+/* 13. T_TIH_BNTN_KKTI_JH の確認 */
+select distinct SYRI_TISH_YMD, HMN_YTI_YMD, FLDR_YM, BNTN_UPD_YMD from T_TIH_BNTN_KKTI_JH;
+
+/* 14. T_TIH_BNTN_KNM_YTI の確認 */
+select distinct KNM_YMD from T_TIH_BNTN_KNM_YTI;
+
+/* 15. T_TIH_BNTN_MANPOWER_MODIFY の確認 */
+select distinct FLDR_YM, JNKI_KKKU_YMD from T_TIH_BNTN_MANPOWER_MODIFY;
+
+/* 16. T_TIH_BNTN_SGY_YTI の確認 */
+select distinct HMN_YTI_YMD from T_TIH_BNTN_SGY_YTI;
+
+/* 17. T_TIH_KJHK_RECEPTION_INFO の確認 */
+select distinct UKTK_YMD, SGY_YMD, TSY_SHT_DATE from T_TIH_KJHK_RECEPTION_INFO;
 ```
 
 ## 4. 日付変更処理 (Execution)
