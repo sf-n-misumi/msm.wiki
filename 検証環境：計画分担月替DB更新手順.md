@@ -44,6 +44,9 @@ mysqldump --no-defaults \
 MySQLクライアント（A5:SQL等）またはターミナルからログインし、以# 下SQLで
 更新前のデータ状態を確認する
 
+DB接続方法はwiki参照
+- [TG‐Azure側の工程管理のDBに接続する方法](https://github.com/ServerFreeDev/teiho-admin/wiki/TG%E2%80%90Azure%E5%81%B4%E3%81%AE%E5%B7%A5%E7%A8%8B%E7%AE%A1%E7%90%86%E3%81%AEDB%E3%81%AB%E6%8E%A5%E7%B6%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)
+
 ```SQL
 /* 1. T_ANKN_TIH の確認 */
 select distinct JNKI_TISH_YM, HMN_YTI_YMD, FLDR_YM from T_ANKN_TIH;
