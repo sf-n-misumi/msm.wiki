@@ -1,15 +1,28 @@
 # 本ドキュメントの目的
-計画支援の画面を動かすために必要なDB環境構築の説明をするためのドキュメント。
+計画支援画面（定保計画・分担管理）をローカル環境で動作させるためのDBセットアップ手順を記載する。
 
 🖼画面イメージ<br>
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/f1acb0d2-deeb-4621-aab2-3ab6a0243ced" />
 
 ## 前提
-[定保計画・分担管理/teiho-admin](https://github.com/ServerFreeDev/teiho-admin/)のリポジトリをcloneし実施
+以下のリポジトリをローカルにクローン済みであること。
+* **リポジトリ**: [teiho-admin (GitHub)](https://github.com/ServerFreeDev/teiho-admin/)
+* **必要ツール**: Docker / Docker Compose
 
 ## 1. dumpデータ取得
-共有ドライブよりdumpデータを取得し、解凍データを`db` ディレクトリに配置する。
-https://drive.google.com/file/d/15v6W0f7ocsuRUbMi9kBv1y6j7_aYc3If/view?usp=drive_link
+共有ドライブから最新のダンプデータを取得し、プロジェクトの指定ディレクトリに展開する。
+
+1. [Google Drive](https://drive.google.com/file/d/15v6W0f7ocsuRUbMi9kBv1y6j7_aYc3If/view?usp=drive_link) より `teiho_dumpdata.zip` をダウンロード。
+2. 解凍した `.sql` ファイルを、リポジトリ直下の `db` ディレクトリに配置する。
+
+**ディレクトリ構成:**
+```text
+teiho-admin/
+└── tools/
+    └── db/
+        └── teiho_dumpdata.sql  <-- ここに配置
+```
+
 
 ## 2. Dockerコンテナ起動
 `tools` ディレクトリに移動し、Dockerコンテナを起動する。
@@ -31,8 +44,9 @@ docker exec -i teiho-mysql mysql -uroot -proot teiho < db/teiho_dumpdata.sql
 > リストア実行年月を基準に当月・翌月データが作成される。変更したい場合は補足を参照
 
 ## 補足. 年月繰越ストアド
-年月が変わった等の理由で、計画分担画面で使用する当月／翌月年月を変更したい場合は
-以下のようにストアドプロシジャーをCALLしてテーブルデータの年月を更新する。
+年月が変わった等の理由で、計画分担画面で使用する当月／翌月年月を変更したい場合はMySQLクライアント（A5:SQL等）または
+ターミナルからログインし、ストアドプロシジャーをCALLしてテーブルデータの年月を更新する。
+
 ```SQL
 -- 現在年月を基準に更新したい場合（2026/01で実行すると2026/01と02に更新される）
 CALL rollover_monthly('now');
