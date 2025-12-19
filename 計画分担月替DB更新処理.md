@@ -15,18 +15,89 @@
 ```bash
 # バックアップ実行
 mysqldump --no-defaults \
-  -u tg_wisp_works_stg \
-  -p \
-  -h twworks-mysql-stg-jpe.mysql.database.azure.com \
+  -utg_wisp_works_stg -p \
+  -htwworks-mysql-stg-jpe.mysql.database.azure.com \
   tg_wisp_works_stg \
   --no-tablespaces \
-  $(cat backup/tables.txt) \
+  T_ANKN_TIH \
+  T_BLDNI_KSU_WORK \
+  T_TIH_BNTN_ANKN_TIH \
+  T_TIH_BNTN_BTS_JNKI_KKKU_MODIFY \
+  T_TIH_BNTN_FLDR \
+  T_TIH_BNTN_FLDRNI_GOBTS_SHKEI_JH \
+  T_TIH_BNTN_FLDRNI_SGY_YTI \
+  T_TIH_BNTN_FLDR_BTS_JNKI_KKKU \
+  T_TIH_BNTN_FLDR_STF_RNKN \
+  T_TIH_BNTN_GTSJ \
+  T_TIH_BNTN_HMN_YTI_JH \
+  T_TIH_BNTN_JNKI_KKKU_WORK \
+  T_TIH_BNTN_KKTI_JH \
+  T_TIH_BNTN_KNM_YTI \
+  T_TIH_BNTN_MANPOWER_MODIFY \
+  T_TIH_BNTN_SGY_YTI \
+  T_TIH_KJHK_RECEPTION_INFO \
   > backup/teiho_dump_$(date +%Y%m%d_%H%M%S).sql
 ````
 
-## 3. 年月更新処理
-年月が変わった等の理由で、計画分担画面で使用する当月／翌月年月を変更したい場合はMySQLクライアント（A5:SQL等）または
-ターミナルからログインし、ストアドプロシジャーをCALLしてテーブルデータの年月を更新する。
+## 3. 現在の巡回年月確認
+MySQLクライアント（A5:SQL等）またはターミナルからログインし、以下SQLで
+更新前のデータ状態を確認する
+
+```SQL
+/* 1. T_ANKN_TIH の確認 */
+select distinct JNKI_TISH_YM, HMN_YTI_YMD, FLDR_YM from T_ANKN_TIH;
+
+/* 2. T_BLDNI_KSU_WORK の確認 */
+select distinct JNKI_TISH_YM from T_BLDNI_KSU_WORK;
+
+/* 3. T_TIH_BNTN_ANKN_TIH の確認 */
+select distinct JNKI_TISH_YM, FLDR_YM, HMN_YTI_YMD, BNTN_JH_UPD_YMD from T_TIH_BNTN_ANKN_TIH;
+
+/* 4. T_TIH_BNTN_BTS_JNKI_KKKU_MODIFY の確認 */
+select distinct FLDR_YM, JNKI_KKKU_YMD from T_TIH_BNTN_BTS_JNKI_KKKU_MODIFY;
+
+/* 5. T_TIH_BNTN_FLDR の確認 */
+select distinct FLDR_YM from T_TIH_BNTN_FLDR;
+
+/* 6. T_TIH_BNTN_FLDRNI_GOBTS_SHKEI_JH の確認 */
+select distinct FLDR_YM from T_TIH_BNTN_FLDRNI_GOBTS_SHKEI_JH;
+
+/* 7. T_TIH_BNTN_FLDRNI_SGY_YTI の確認 */
+select distinct FLDR_YM, JNKI_KKKU_YM from T_TIH_BNTN_FLDRNI_SGY_YTI;
+
+/* 8. T_TIH_BNTN_FLDR_BTS_JNKI_KKKU の確認 */
+select distinct FLDR_YM, JNKI_KKKU_YMD from T_TIH_BNTN_FLDR_BTS_JNKI_KKKU;
+
+/* 9. T_TIH_BNTN_FLDR_STF_RNKN の確認 */
+select distinct FLDR_YM from T_TIH_BNTN_FLDR_STF_RNKN;
+
+/* 10. T_TIH_BNTN_GTSJ の確認 */
+select distinct USR_FLDR_YM, SYS_FLDR_YM, JNKI_TISH_YM, JNKI_KKKU_YMD from T_TIH_BNTN_GTSJ;
+
+/* 11. T_TIH_BNTN_HMN_YTI_JH の確認 */
+select distinct FLDR_YM, HMN_YTI_YMD from T_TIH_BNTN_HMN_YTI_JH;
+
+/* 12. T_TIH_BNTN_JNKI_KKKU_WORK の確認 */
+select distinct JNKI_KKKU_YMD from T_TIH_BNTN_JNKI_KKKU_WORK;
+
+/* 13. T_TIH_BNTN_KKTI_JH の確認 */
+select distinct SYRI_TISH_YMD, HMN_YTI_YMD, FLDR_YM, BNTN_UPD_YMD from T_TIH_BNTN_KKTI_JH;
+
+/* 14. T_TIH_BNTN_KNM_YTI の確認 */
+select distinct KNM_YMD from T_TIH_BNTN_KNM_YTI;
+
+/* 15. T_TIH_BNTN_MANPOWER_MODIFY の確認 */
+select distinct FLDR_YM, JNKI_KKKU_YMD from T_TIH_BNTN_MANPOWER_MODIFY;
+
+/* 16. T_TIH_BNTN_SGY_YTI の確認 */
+select distinct HMN_YTI_YMD from T_TIH_BNTN_SGY_YTI;
+
+/* 17. T_TIH_KJHK_RECEPTION_INFO の確認 */
+select distinct UKTK_YMD, SGY_YMD, TSY_SHT_DATE from T_TIH_KJHK_RECEPTION_INFO;
+```
+
+## 4. 年月更新処理
+MySQLクライアント（A5:SQL等）またはターミナルからログインし、ストアドプロシジャーをCALLしてテーブルデータの年月を更新する。
 
 ```SQL
 -- 現在年月を基準に更新したい場合（2026/01で実行すると2026/01と02に更新される）
@@ -342,4 +413,13 @@ delimiter ;
 ```
 </details>
 
+## 5. 更新確認
+3.のクエリを使用して、更新後のテーブル状態を確認する。
 
+
+## 補足：バックアップからの復元
+更新指定ミス等のやりなおしが必要な場合は、2.で取得したファイル名を指定しバックアップより復元する
+
+```bash
+
+```
