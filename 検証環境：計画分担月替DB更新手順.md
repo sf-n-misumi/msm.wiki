@@ -421,5 +421,9 @@ delimiter ;
 更新指定ミス等のやりなおしが必要な場合は、2.で取得したファイル名を指定しバックアップより復元する
 
 ```bash
-
+mysql --no-defaults \
+  -h twworks-mysql-stg-jpe.mysql.database.azure.com \
+  -u tg_wisp_works_stg -p \
+  tg_wisp_works_stg \
+  < backup/teiho_dump_xxxxxxxx.sql
 ```
